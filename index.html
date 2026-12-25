@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MedCoach: kelas dan tryout persiapan PPDS</title>
-<meta name="description" content="Bimbingan persiapan PPDS per prodi dan tryout BTKV dari MedCoach.">
-<meta property="og:title" content="MedCoach: kelas dan tryout persiapan PPDS">
-<meta property="og:description" content="Bimbingan persiapan PPDS per prodi dan tryout BTKV.">
+<title>MedCoach: kelas persiapan PPDS</title>
+<meta name="description" content="Bimbingan persiapan PPDS per prodi dari MedCoach, lengkap dengan kelas wawancara dan journal reading.">
+<meta property="og:title" content="MedCoach: kelas persiapan PPDS">
+<meta property="og:description" content="Bimbingan persiapan PPDS per prodi, kelas wawancara, dan journal reading.">
 <meta name="theme-color" content="#04575A">
 <link rel="icon" id="favicon" type="image/png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5/400.css">
@@ -59,11 +59,14 @@ const DATA = {
     catatanPassing: "Passing rate dihitung dari peserta aktif MedCoach. Bukan jaminan kelulusan: hasil seleksi ditentukan masing-masing institusi pendidikan."
   },
 
-  // TRYOUT BERBAYAR. JANGAN taruh link soal di sini: semua orang bisa membacanya.
+  // TRYOUT BERBAYAR. Sementara disembunyikan: selama daftar di bawah kosong, tab Tryout,
+  // kartunya, dan pertanyaan "cara pesan tryout" di bagian FAQ tidak tampil.
+  // Untuk menampilkan lagi: hapus tanda // di depan tiga baris itu (jangan lupa koma antar baris).
+  // JANGAN taruh link soal di sini: semua orang bisa membacanya.
   tryout: [
-    { nama: "Pretest",  soal: 40, harga: "", poster: "" },
-    { nama: "Midtest",  soal: 50, harga: "", poster: "" },
-    { nama: "Posttest", soal: 70, harga: "", poster: "" }
+    // { nama: "Pretest",  soal: 40, harga: "", poster: "" },
+    // { nama: "Midtest",  soal: 50, harga: "", poster: "" },
+    // { nama: "Posttest", soal: 70, harga: "", poster: "" }
   ],
 
   // KELAS TAMBAHAN. Kelas pendukung di luar Batch. Jadwal dan pendaftaran lewat admin (WhatsApp).
@@ -564,7 +567,7 @@ footer small{display:block;color:#BFE0E0;max-width:64ch}
 
   <section id="katalog">
     <div class="wrap">
-      <h2>Kelas dan tryout persiapan PPDS</h2>
+      <h2 id="judulKatalog">Kelas persiapan PPDS</h2>
       <p class="sub">Buat Sejawat yang lagi ngincer kursi residen. Ketuk posternya untuk lihat isinya.</p>
       <div class="saring" id="saring"></div>
       <div class="rak" id="rak"></div>
@@ -625,7 +628,7 @@ footer small{display:block;color:#BFE0E0;max-width:64ch}
     <div class="wrap">
       <h2>Yang sering ditanyain</h2>
       <details><summary>Siapa yang bisa ikut?</summary><p>Dokter umum dan dokter internsip yang lagi nyiapin seleksi PPDS.</p></details>
-      <details><summary>Gimana cara pesan tryout?</summary><p>Tekan tombol pesan, chat admin di WhatsApp. Link soal dikirim setelah pesanan dikonfirmasi.</p></details>
+      <details id="faqTryout" hidden><summary>Gimana cara pesan tryout?</summary><p>Tekan tombol pesan, chat admin di WhatsApp. Link soal dikirim setelah pesanan dikonfirmasi.</p></details>
       <details><summary>Kalau bentrok sama jadwal jaga?</summary><p>Kelas yang kelewat bisa dikejar lewat rekaman.</p></details>
       <details><summary>OSCE-nya online atau offline?</summary><p>Tersedia dua-duanya.</p></details>
       <details><summary>Ikut bimbingan berarti pasti lolos?</summary><p>Nggak ada jaminan lolos. Hasil seleksi ditentukan masing-masing institusi pendidikan.</p></details>
@@ -842,7 +845,7 @@ if (typeof DATA === "undefined") {
           (alasan.length ? "<h4>Kenapa ikut kelas tambahan</h4>" + daftarLi(alasan) : "")
       });
     });
-    DATA.tryout.forEach((t, i) => barang.push({
+    (DATA.tryout || []).forEach((t, i) => barang.push({
       jenis: "tryout", urut: 1, warna: ["oranye", "tua", "gelap"][i % 3], poster: t.poster, kaki: "Tryout",
       seni: '<span class="angka">' + esc(t.soal) + '</span><span class="atas">soal</span><span class="blok">' + esc(t.nama) + ' BTKV</span>',
       judul: t.nama + " BTKV",
@@ -1020,6 +1023,11 @@ if (typeof DATA === "undefined") {
         ". Prodi lain tetap ada, bisa masuk waiting list atau tanya admin dulu.";
     $("dapat").innerHTML = (b.fasilitas || []).map(x => "<li>" + esc(x) + "</li>").join("");
   }
+
+  /* ---------- tryout: teks pendukung hanya tampil kalau ada tryout ---------- */
+  const adaTryout = (DATA.tryout || []).length > 0;
+  $("faqTryout").hidden = !adaTryout;
+  if (adaTryout) $("judulKatalog").textContent = "Kelas dan tryout persiapan PPDS";
 
   /* ---------- mentor, testimoni ---------- */
   if ((DATA.mentor || []).length) {
